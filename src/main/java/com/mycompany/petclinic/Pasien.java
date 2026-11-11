@@ -1,6 +1,9 @@
 package com.mycompany.petclinic;
 
-public abstract class Pasien {
+import java.io.Serializable;
+
+public abstract class Pasien implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nama;
     private String jenis;
     private String gender;

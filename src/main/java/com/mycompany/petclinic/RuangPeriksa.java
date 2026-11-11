@@ -1,6 +1,9 @@
 package com.mycompany.petclinic;
 
-public class RuangPeriksa {
+import java.io.Serializable;
+
+public class RuangPeriksa implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String namaRuangan;
     private int kapasitasMejaPeriksa;
 
@@ -14,4 +17,3 @@ public class RuangPeriksa {
                 + this.kapasitasMejaPeriksa + " meja pemeriksaan.");
     }
 }
-

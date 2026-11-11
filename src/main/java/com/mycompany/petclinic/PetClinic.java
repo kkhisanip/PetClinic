@@ -10,19 +10,22 @@ public class PetClinic {
         KlinikHewan klinikMyVet = new KlinikHewan("Pet Clinic - MyVet");
 
         klinikMyVet.bukaKlinik();
+        klinikMyVet.muatDataDariFile();
 
-        try {
-            klinikMyVet.tambahPasien(new Mamalia("shasha", "anjing poodle", "betina", "flu ringan", 12, 4.5, "bulu tunggal"));
-            klinikMyVet.tambahPasien(new Reptil("dyo", "kura-kura darat", "jantan", "cakang sedikit retak", 24, 7.3, "terestrial"));
-            klinikMyVet.tambahPasien(new Unggas("shone", "angsa putih", "jantan", "paruh tergores", 8, 2.4, "tidak bisa terbang"));
-            klinikMyVet.tambahPasien(new Pisces("noe", "ikan arwana", "betina", "sirip terluka", 5, 0.9, "air tawar"));
+        if (klinikMyVet.getJumlahPasien() == 0) {
+            try {
+                klinikMyVet.tambahPasien(new Mamalia("shasha", "anjing poodle", "betina", "flu ringan", 12, 4.5, "bulu tunggal"));
+                klinikMyVet.tambahPasien(new Reptil("dyo", "kura-kura darat", "jantan", "cakang sedikit retak", 24, 7.3, "terestrial"));
+                klinikMyVet.tambahPasien(new Unggas("shone", "angsa putih", "jantan", "paruh tergores", 8, 2.4, "tidak bisa terbang"));
+                klinikMyVet.tambahPasien(new Pisces("noe", "ikan arwana", "betina", "sirip terluka", 5, 0.9, "air tawar"));
 
-            klinikMyVet.tambahOwner(new Owner("ow-1", "jennifer huh"));
-            klinikMyVet.tambahOwner(new Owner("ow-2", "lee wonhee"));
-            klinikMyVet.tambahOwner(new Owner("ow-3", "megan skiendiel"));
-            klinikMyVet.tambahOwner(new Owner("ow-4", "yihani"));
-        } catch (Exception e) {
-            System.out.println("Gagal inisialisasi data awal: " + e.getMessage());
+                klinikMyVet.tambahOwner(new Owner("ow-1", "jennifer huh"));
+                klinikMyVet.tambahOwner(new Owner("ow-2", "lee wonhee"));
+                klinikMyVet.tambahOwner(new Owner("ow-3", "megan skiendiel"));
+                klinikMyVet.tambahOwner(new Owner("ow-4", "yihani"));
+            } catch (Exception e) {
+                System.out.println("Gagal inisialisasi data awal: " + e.getMessage());
+            }
         }
 
         boolean isRunning = true;
@@ -38,7 +41,8 @@ public class PetClinic {
             System.out.println("3. Cari Pasien (Custom Exception)");
             System.out.println("4. Manajemen Owner");
             System.out.println("5. Simulasi Perawatan (Demo Association)");
-            System.out.println("6. Keluar");
+            System.out.println("6. Baca File Log Transaksi (Demo File I/O Teks)");
+            System.out.println("7. Simpan & Keluar");
             System.out.print("Pilih: ");
 
             try {
@@ -157,11 +161,17 @@ public class PetClinic {
                     }
 
                     case 6 -> {
+                        klinikMyVet.bacaLogTransaksi();
+                    }
+
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        klinikMyVet.simpanDataKeFile();
                         System.out.println("Terima kasih telah menggunakan Pet Clinic - MyVet");
                         isRunning = false;
                     }
 
-                    default -> System.out.println("Pilihan tidak valid, silahkan tekan angka 1-6");
+                    default -> System.out.println("Pilihan tidak valid, silahkan tekan angka 1-7");
                 }
 
             } catch (InputMismatchException e) {
