@@ -36,4 +36,10 @@ public class Reptil extends Pasien implements TindakanLanjut {
     public void prosesOperasi() {
         System.out.println("OPERASI -> operasi pada hewan reptil dilakukan berdasarkan diagnosis");
     }
+
+    // Tambahan helper GUI
+    @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() + " | Tipe Habitat: " + this.tipeHabitat;
+    }
 }

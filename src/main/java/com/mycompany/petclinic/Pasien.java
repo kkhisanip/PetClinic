@@ -25,72 +25,38 @@ public abstract class Pasien implements Serializable {
         totalPasienBerhasilDibuat++;
     }
     
-    public String getNama() {
-        return this.nama;
-    }
+    public String getNama() { return this.nama; }
+    public String getJenis() { return this.jenis; }
+    public String getGender() { return this.gender; }
+    public String getKeluhan() { return this.keluhan; }
+    public int getUmur() { return this.umur; }
+    public double getBerat() { return this.berat; }
     
-    public String getJenis() {
-        return this.jenis;
-    }
-    
-    public String getGender() {
-        return this.gender;
-    }
-    
-    public String getKeluhan() {
-        return this.keluhan;
-    }
-    
-    public int getUmur() {
-        return this.umur;
-    }
-    
-    public double getBerat() {
-        return this.berat;
-    }
-    
-    public void setNama(String nama) {
-        this.nama = nama;
-    }
-    
-    public void setJenis(String jenis) {
-        this.jenis = jenis;
-    }
-    
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
-    
-    public void setKeluhan(String keluhan) {
-        this.keluhan = keluhan;
-    }
-    
+    public void setNama(String nama) { this.nama = nama; }
+    public void setJenis(String jenis) { this.jenis = jenis; }
+    public void setGender(String gender) { this.gender = gender; }
+    public void setKeluhan(String keluhan) { this.keluhan = keluhan; }
     public void setUmur(int umur) {
-        if (umur >= 0) {
-            this.umur = umur;
-        } else {
-            System.out.println("Umur tidak valid.");
-            this.umur = 0;
-        }
+        if (umur >= 0) this.umur = umur;
+        else this.umur = 0;
     }
-    
     public void setBerat(double berat) {
-        if (berat > 0.0) {
-            this.berat = berat;
-        } else {
-            System.out.println("Berat badan tidak valid.");
-            this.berat = 1.0;
-        }
+        if (berat > 0.0) this.berat = berat;
+        else this.berat = 1.0;
     }
     
     public void tampilkanInfo() {
-        System.out.printf("Nama: %s | Jenis: %s | Gender: %s | Keluhan: %s "
-                + "| Umur: %d bln | Berat: %3.1f kg",
+        System.out.printf("Nama: %s | Jenis: %s | Gender: %s | Keluhan: %s | Umur: %d bln | Berat: %3.1f kg",
                 this.nama, this.jenis, this.gender, this.keluhan, this.umur, this.berat);
     }
     
     public void caraPerawatan() {
         System.out.println("Pasien akan mendapatkan pemeriksaan dan perawatan sesuai prosedur klinik hewan");
+    }
+    
+    public String getInfoTeks() {
+        return String.format("Nama: %s | Jenis: %s | Keluhan: %s | Umur: %d bln | Berat: %.1f kg",
+                this.nama, this.jenis, this.keluhan, this.umur, this.berat);
     }
     
     public abstract void biayaPenangananLanjut();
