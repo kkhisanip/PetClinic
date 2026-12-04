@@ -18,6 +18,14 @@ public class KlinikHewan {
         this.dataOwner = new HashMap<>();
     }
 
+    public String getNamaKlinik() {
+        return this.namaKlinik;
+    }
+
+    public void setNamaKlinik(String namaKlinik) {
+        this.namaKlinik = namaKlinik;
+    }
+
     public void bukaKlinik() {
         System.out.println("\n*** Menginisialisasi sistem " + this.namaKlinik + " ***");
         this.ruangPeriksaUtama.bukaRuangan();
@@ -29,6 +37,30 @@ public class KlinikHewan {
 
     public void tambahOwner(Owner o) {
         dataOwner.put(o.getIdOwner(), o);
+    }
+
+    public boolean isIdOwnerTerdaftar(String idOwner) {
+        return dataOwner.containsKey(idOwner);
+    }
+
+    public ArrayList<Pasien> getDaftarPasien() {
+        return this.daftarPasien;
+    }
+
+    public ArrayList<Owner> getDaftarOwner() {
+        return new ArrayList<>(this.dataOwner.values());
+    }
+
+    public int getJumlahOwner() {
+        return dataOwner.size();
+    }
+
+    public void hapusPasien(int index) {
+        if (index < 0 || index >= daftarPasien.size()) {
+            throw new IndexOutOfBoundsException("Indeks pasien tidak valid.");
+        }
+        daftarPasien.remove(index);
+        Pasien.totalPasienBerhasilDibuat = daftarPasien.size();
     }
 
     public void lihatSemuaPasien() {
@@ -61,6 +93,16 @@ public class KlinikHewan {
             throw new PasienTidakDitemukanException("Gagal: Pasien dengan nama '" 
                     + nama + "' tidak ditemukan di sistem");
         }
+    }
+
+    public Pasien cariPasienObjek(String nama) throws PasienTidakDitemukanException {
+        for (Pasien p : daftarPasien) {
+            if (p.getNama().equalsIgnoreCase(nama.trim())) {
+                return p;
+            }
+        }
+        throw new PasienTidakDitemukanException(
+                "Pasien dengan nama '" + nama + "' tidak terdaftar di sistem.");
     }
     
     public void lihatSemuaOwner() {
@@ -103,7 +145,6 @@ public class KlinikHewan {
         }
     }
 
-    @SuppressWarnings("unchecked")
     public void muatDataDariFile() {
         try {
             File cekFile = new File("data_petclinic.dat");
@@ -135,5 +176,21 @@ public class KlinikHewan {
         } catch (FileNotFoundException e) {
             System.out.println("Gagal membuka file log.");
         }
+    }
+
+    public String bacaLogPerawatanTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan transaksi pada log_transaksi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
+        }
+        return sb.toString();
     }
 }
