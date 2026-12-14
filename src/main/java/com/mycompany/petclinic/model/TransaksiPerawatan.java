@@ -1,15 +1,21 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 
 public class TransaksiPerawatan {
-    public static void prosesPerawatan(Owner owner, Pasien pasien) {
-        prosesPerawatanGUI(owner, pasien, LocalDate.now());
+    public static final String DEFAULT_FILE_LOG = "log_transaksi.txt";
+
+    public static void prosesPerawatan(Owner owner, Pasien pasien) throws IOException {
+        catatTransaksi(owner, pasien, LocalDate.now(), DEFAULT_FILE_LOG);
     }
 
-    public static String prosesPerawatanGUI(Owner owner, Pasien pasien, LocalDate tanggalPerawatan) {
+    public static String prosesPerawatanGUI(Owner owner, Pasien pasien, LocalDate tanggalPerawatan) throws IOException {
+        return catatTransaksi(owner, pasien, tanggalPerawatan, DEFAULT_FILE_LOG);
+    }
+
+    public static String catatTransaksi(Owner owner, Pasien pasien, LocalDate tanggalPerawatan, String pathLog) throws IOException {
         StringBuilder struk = new StringBuilder();
         struk.append("Pemilik : ").append(owner.getNama()).append(" (").append(owner.getIdOwner()).append(")\n");
         struk.append("Pasien  : ").append(pasien.getNama()).append(" (").append(pasien.getJenis()).append(")\n");
@@ -27,13 +33,11 @@ public class TransaksiPerawatan {
             struk.append("Catatan : Pasien mendapat pemeriksaan dan perawatan standar klinik.");
         }
 
-        try (FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true)) {
+        try (FileWriter pipaTulis = new FileWriter(pathLog, true)) {
             String log = "[" + tanggalPerawatan + "] Pemilik: " + owner.getNama()
                     + " (" + owner.getIdOwner() + ") | Pasien: " + pasien.getNama()
                     + " (" + pasien.getJenis() + ")\n";
             pipaTulis.write(log);
-        } catch (IOException e) {
-            struk.append("\n[Peringatan Log] Gagal menulis log_transaksi.txt: ").append(e.getMessage());
         }
 
         return struk.toString();

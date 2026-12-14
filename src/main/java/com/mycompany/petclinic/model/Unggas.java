@@ -1,11 +1,15 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 public class Unggas extends Pasien implements TindakanLanjut {
+    private static final long serialVersionUID = 1L;
     private String tipeTerbang;
 
-    public Unggas(String nama, String jenis, String gender, String keluhan, int umur, double berat, String tipeTerbang) throws Exception {
+    public Unggas(String nama, String jenis, String gender, String keluhan, int umur, double berat, String tipeTerbang) {
         super(nama, jenis, gender, keluhan, umur, berat);
-        this.tipeTerbang = tipeTerbang;
+        if (tipeTerbang == null || tipeTerbang.isBlank()) {
+            throw new IllegalArgumentException("Tipe terbang unggas tidak boleh kosong.");
+        }
+        this.tipeTerbang = tipeTerbang.trim();
     }
 
     public String getTipeTerbang() { return this.tipeTerbang; }
@@ -37,7 +41,6 @@ public class Unggas extends Pasien implements TindakanLanjut {
         System.out.println("OPERASI -> operasi pada hewan unggas dilakukan berdasarkan diagnosis");
     }
 
-    // Tambahan helper GUI
     @Override
     public String getInfoTeks() {
         return super.getInfoTeks() + " | Tipe Terbang: " + this.tipeTerbang;

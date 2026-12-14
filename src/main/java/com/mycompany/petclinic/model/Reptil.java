@@ -1,11 +1,15 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 public class Reptil extends Pasien implements TindakanLanjut {
+    private static final long serialVersionUID = 1L;
     private String tipeHabitat;
 
-    public Reptil(String nama, String jenis, String gender, String keluhan, int umur, double berat, String tipeHabitat) throws Exception {
+    public Reptil(String nama, String jenis, String gender, String keluhan, int umur, double berat, String tipeHabitat) {
         super(nama, jenis, gender, keluhan, umur, berat);
-        this.tipeHabitat = tipeHabitat;
+        if (tipeHabitat == null || tipeHabitat.isBlank()) {
+            throw new IllegalArgumentException("Tipe habitat reptil tidak boleh kosong.");
+        }
+        this.tipeHabitat = tipeHabitat.trim();
     }
 
     public String getTipeHabitat() { return this.tipeHabitat; }
@@ -37,7 +41,6 @@ public class Reptil extends Pasien implements TindakanLanjut {
         System.out.println("OPERASI -> operasi pada hewan reptil dilakukan berdasarkan diagnosis");
     }
 
-    // Tambahan helper GUI
     @Override
     public String getInfoTeks() {
         return super.getInfoTeks() + " | Tipe Habitat: " + this.tipeHabitat;

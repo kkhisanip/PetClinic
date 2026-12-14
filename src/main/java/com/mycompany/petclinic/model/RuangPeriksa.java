@@ -1,4 +1,4 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 import java.io.Serializable;
 
@@ -13,7 +13,7 @@ public class RuangPeriksa implements Serializable {
     }
 
     public void bukaRuangan() {
-        System.out.println("-> " + this.namaRuangan + " dibuka. Kapasitas: " 
+        System.out.println("-> " + this.namaRuangan + " dibuka. Kapasitas: "
                 + this.kapasitasMejaPeriksa + " meja pemeriksaan.");
     }
 }

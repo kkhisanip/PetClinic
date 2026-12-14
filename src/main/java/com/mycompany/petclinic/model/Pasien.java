@@ -1,10 +1,12 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 public abstract class Pasien implements Serializable {
     private static final long serialVersionUID = 1L;
+    public static final double BERAT_MINIMAL = 0.1;
+    public static final double BERAT_MAKSIMAL = 150.0;
 
     private String nama;
     private String jenis;
@@ -20,14 +22,26 @@ public abstract class Pasien implements Serializable {
 
     public static int totalPasienBerhasilDibuat = 0;
 
-    public Pasien(String nama, String jenis, String gender, String keluhan, int umur, double berat) throws Exception {
-        if (umur < 0 || berat <= 0.0) {
-            throw new IllegalArgumentException("Umur tidak boleh negatif dan berat harus lebih dari 0 kg!");
+    public Pasien(String nama, String jenis, String gender, String keluhan, int umur, double berat) {
+        // Meja perawatan: validasi batas berat pasien sebelum dicatat ke objek
+        if (berat < BERAT_MINIMAL || berat > BERAT_MAKSIMAL) {
+            throw new IllegalArgumentException(
+                    "Berat pasien harus berada di antara " + BERAT_MINIMAL + " kg hingga " + BERAT_MAKSIMAL + " kg!");
         }
-        this.nama = nama;
-        this.jenis = jenis;
-        this.gender = gender;
-        this.keluhan = keluhan;
+        if (umur < 0) {
+            throw new IllegalArgumentException("Umur tidak boleh negatif!");
+        }
+        if (nama == null || nama.isBlank()) {
+            throw new IllegalArgumentException("Nama pasien tidak boleh kosong.");
+        }
+        if (jenis == null || jenis.isBlank()) {
+            throw new IllegalArgumentException("Jenis spesies tidak boleh kosong.");
+        }
+
+        this.nama = nama.trim();
+        this.jenis = jenis.trim();
+        this.gender = (gender == null || gender.isBlank()) ? "-" : gender.trim();
+        this.keluhan = (keluhan == null || keluhan.isBlank()) ? "-" : keluhan.trim();
         this.umur = umur;
         this.berat = berat;
         totalPasienBerhasilDibuat++;
@@ -61,8 +75,12 @@ public abstract class Pasien implements Serializable {
         else this.umur = 0;
     }
     public void setBerat(double berat) {
-        if (berat > 0.0) this.berat = berat;
-        else this.berat = 1.0;
+        if (berat >= BERAT_MINIMAL && berat <= BERAT_MAKSIMAL) {
+            this.berat = berat;
+        } else {
+            throw new IllegalArgumentException(
+                    "Berat pasien harus berada di antara " + BERAT_MINIMAL + " kg hingga " + BERAT_MAKSIMAL + " kg!");
+        }
     }
 
     public void tampilkanInfo() {
@@ -78,11 +96,11 @@ public abstract class Pasien implements Serializable {
     public String getDetailLengkap() {
         String tgl = (tanggalMasuk != null) ? tanggalMasuk.toString() : "-";
         String status = siapDirawat ? "Siap ditangani / dirawat" : "Observasi / Tidak tersedia";
-        return getInfoTeks() + 
-               "\nKategori      : " + getKategori() + 
-               "\nTanggal Masuk : " + tgl + 
-               "\nStatus        : " + status + 
-               "\nCatatan Medis : " + getCatatanMedis();
+        return getInfoTeks()
+                + "\nKategori      : " + getKategori()
+                + "\nTanggal Masuk : " + tgl
+                + "\nStatus        : " + status
+                + "\nCatatan Medis : " + getCatatanMedis();
     }
 
     public void caraPerawatan() {

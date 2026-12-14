@@ -1,6 +1,7 @@
-package com.mycompany.petclinic;
+package com.mycompany.petclinic.model;
 
 public interface TindakanLanjut {
     void prosesVaksinasi();
     void prosesOperasi();
 }
+
